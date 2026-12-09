@@ -1,0 +1,99 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.footer {
+  background-color: $color-primary;
+  color: $color-text-light;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  padding-block: 28px;
+
+  &__container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    @include tablet {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+
+    @include laptop {
+      gap: 28px;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 340px;
+  }
+
+  &__link {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.94);
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-accent;
+      text-decoration: underline;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  &__social-link {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-light;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color $transition-base, color $transition-base, transform $transition-base;
+
+    &:hover {
+      background-color: $color-accent;
+      color: $color-text-light;
+      transform: translateY(-2px);
+    }
+  }
+}

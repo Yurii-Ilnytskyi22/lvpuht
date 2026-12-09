@@ -1,0 +1,111 @@
+<header class="header" data-header>
+  <div class="container header__container">
+    <a href="/index.html" class="header__logo" aria-label="На головну — Львівське вище професійне училище харчових технологій">
+      <svg width="48" height="48"><use href="/public/icons.svg#icon-lvpuht"></use></svg>
+    </a>
+
+    <nav class="header__nav" id="main-nav" aria-label="Головна навігація">
+      <ul class="header__menu">
+        <!-- 1. Про нас (з підменю) -->
+        <li class="header__item header__item--has-dropdown">
+          <div class="header__link-wrap">
+            <a href="/src/pages/about/about.html" class="header__link">Про нас</a>
+            <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Про нас">
+              <span class="header__arrow"></span>
+            </button>
+          </div>
+          <ul class="header__submenu">
+            <li><a href="/src/pages/about/administration.html" class="header__sublink">Адміністрація</a></li>
+            <li><a href="/src/pages/about/history.html" class="header__sublink">Історія</a></li>
+            <li><a href="/src/pages/about/certification.html" class="header__sublink">Атестація</a></li>
+          </ul>
+        </li>
+
+        <!-- 2. Абітурієнту -->
+        <li class="header__item">
+          <a href="/src/pages/admission/admission.html" class="header__link">Абітурієнту</a>
+        </li>
+
+        <!-- 3. Навчання (з підменю) -->
+        <li class="header__item header__item--has-dropdown">
+          <div class="header__link-wrap">
+            <a href="/src/pages/education/education.html" class="header__link">Навчання</a>
+            <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Навчання">
+              <span class="header__arrow"></span>
+            </button>
+          </div>
+          <ul class="header__submenu">
+            <li><a href="/src/pages/education/library.html" class="header__sublink">Бібліотека</a></li>
+            <li><a href="/src/pages/education/facilities.html" class="header__sublink">Матеріальна база</a></li>
+            <li><a href="/src/pages/education/psychologist.html" class="header__sublink">Підказки психолога</a></li>
+          </ul>
+        </li>
+
+        <!-- 4. Кваліфікаційний центр (з підменю) -->
+        <li class="header__item header__item--has-dropdown">
+          <div class="header__link-wrap">
+            <a href="/src/pages/qualification-center/qualification-center.html" class="header__link">Кваліфікаційний центр</a>
+            <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Кваліфікаційний центр">
+              <span class="header__arrow"></span>
+            </button>
+          </div>
+          <ul class="header__submenu">
+            <li><a href="/src/pages/qualification-center/qc-confectioner.html" class="header__sublink">Кондитер</a></li>
+            <li><a href="/src/pages/qualification-center/qc-cook.html" class="header__sublink">Кухар</a></li>
+            <li><a href="/src/pages/qualification-center/qc-restaurant-master.html" class="header__sublink">Майстер ресторанного обслуговування</a></li>
+          </ul>
+        </li>
+
+        <!-- 5. Центр кар'єри (з підменю на 7 пунктів) -->
+        <li class="header__item header__item--has-dropdown">
+          <div class="header__link-wrap">
+            <a href="/src/pages/career-center/career-center.html" class="header__link">Центр кар’єри</a>
+            <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Центр кар’єри">
+              <span class="header__arrow"></span>
+            </button>
+          </div>
+          <ul class="header__submenu header__submenu--wide">
+            <li><a href="/src/pages/career-center/resume-tips.html" class="header__sublink">Поради з написання резюме</a></li>
+            <li><a href="/src/pages/career-center/social-portfolio.html" class="header__sublink">Соціальні мережі - ваше віртуальне портфоліо</a></li>
+            <li><a href="/src/pages/career-center/job-search.html" class="header__sublink">Пошук роботи</a></li>
+            <li><a href="/src/pages/career-center/interview-tips.html" class="header__sublink">Як успішно пройти співбесіду</a></li>
+            <li><a href="/src/pages/career-center/job-algorithm.html" class="header__sublink">Алгоритм пошуку роботи</a></li>
+            <li><a href="/src/pages/career-center/be-successful.html" class="header__sublink">Будьте успішними</a></li>
+            <li><a href="/src/pages/career-center/manage-emotions.html" class="header__sublink">Як проживати свої емоції безпечно</a></li>
+          </ul>
+        </li>
+
+        <!-- 6. Новини -->
+        <li class="header__item">
+          <a href="/src/pages/news/news.html" class="header__link">Новини</a>
+        </li>
+
+        <!-- 7. Сторінка пам'яті -->
+        <li class="header__item">
+          <a href="/src/pages/memory.html" class="header__link">Сторінка пам’яті</a>
+        </li>
+
+        <!-- 8. 3D тур -->
+        <li class="header__item">
+          <a href="/src/pages/tour-3d.html" class="header__link">3D тур</a>
+        </li>
+      </ul>
+    </nav>
+
+    <button
+      class="header__burger"
+      type="button"
+      data-burger
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label="Відкрити меню"
+    >
+      <svg class="header__burger-icon header__burger-icon--menu" width="28" height="28" aria-hidden="true">
+    <use href="/icons.svg#icon-burger"></use>
+  </svg>
+  <svg class="header__burger-icon header__burger-icon--close" width="28" height="28" aria-hidden="true">
+    <use href="/icons.svg#icon-close"></use>
+  </svg>
+</button>
+  </div>
+</header>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Атестація — Львівське вище професійне училище харчових технологій</title>
+    <load src="/src/partials/layout/head.html" />
+  </head>
+  <body>
+    <load src="/src/partials/layout/header.html" />
+
+    <main>
+      <section class="page-section documents-page">
+        <div class="container">
+          <h1 class="page-title page-title--normal" data-page-title>Атестація</h1>
+
+          <div class="documents-grid" data-documents-grid data-lightbox-gallery>
+            
+            <figure class="document-card">
+              <button
+                type="button"
+                class="document-card__trigger"
+                data-lightbox-src="/src/assets/images/attestation-schedule.jpg"
+                data-lightbox-caption="Графік проведення засідань атестаційної комісії"
+                aria-label="Збільшити: Графік проведення засідань атестаційної комісії"
+              >
+                <img
+                  src="/src/assets/images/attestation-schedule.jpg"
+                  alt="Графік проведення засідань атестаційної комісії"
+                  loading="lazy"
+                />
+              </button>
+              
+            </figure>
+
+            
+            <figure class="document-card">
+              <button
+                type="button"
+                class="document-card__trigger"
+                data-lightbox-src="/src/assets/images/attestation-list.jpg"
+                data-lightbox-caption="Список педагогічних працівників, які атестуються"
+                aria-label="Збільшити: Список педагогічних працівників, які атестуються"
+              >
+                <img
+                  src="/src/assets/images/attestation-list.jpg"
+                  alt="Список педагогічних працівників, які атестуються"
+                  loading="lazy"
+                />
+              </button>
+            </figure>
+
+            
+            <figure class="document-card">
+              <button
+                type="button"
+                class="document-card__trigger"
+                data-lightbox-src="/src/assets/images/attestation-commission.jpg"
+                data-lightbox-caption="Персональний склад атестаційної комісії І рівня"
+                aria-label="Збільшити: Персональний склад атестаційної комісії І рівня"
+              >
+                <img
+                  src="/src/assets/images/attestation-commission.jpg"
+                  alt="Персональний склад атестаційної комісії І рівня"
+                  loading="lazy"
+                />
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+    <div class="lightbox" data-lightbox hidden aria-hidden="true" role="dialog">
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__dialog">
+        <button
+          type="button"
+          class="lightbox__close"
+          data-lightbox-close
+          aria-label="Закрити перегляд"
+        >
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          data-lightbox-prev
+          aria-label="Попередній документ"
+        >
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <img class="lightbox__image" data-lightbox-img src="" alt="" />
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          data-lightbox-next
+          aria-label="Наступний документ"
+        >
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <p class="lightbox__caption" data-lightbox-text></p>
+      </div>
+    </div>
+
+    <load src="/src/partials/layout/footer.html" />
+  </body>
+</html>
