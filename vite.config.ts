@@ -14,6 +14,7 @@ const inputEntries = pageFiles.reduce((entries, filePath) => {
 }, {} as Record<string, string>);
 
 export default defineConfig({
+  base: './',
   plugins: [injectHTML()],
   resolve: {
     alias: {
