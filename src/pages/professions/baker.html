@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пекар — Львівське вище професійне училище харчових технологій</title>
+    <load src="/src/partials/layout/head.html" />
+  </head>
+  <body>
+    <load src="/src/partials/layout/header.html" />
+
+    <main>
+      <section class="page-section profession-detail">
+        <div class="container">
+          <!-- 1. Головний банер професії (з заголовком праворуч) -->
+          <div class="profession-hero profession-hero--title-right" data-profession-hero>
+            <img
+              src="/src/assets/images/professions/baker-hero.jpg"
+              alt="Пекар біля печі"
+              class="profession-hero__bg"
+            />
+            <div class="profession-hero__overlay"></div>
+            <div class="profession-hero__content">
+              <h1 class="profession-hero__title">
+                Професія “пекар” – дуже древня.
+              </h1>
+              <p class="profession-hero__caption">
+                Хліб прийшов до нас із глибини століть.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Текстовий опис професії -->
+          <div class="profession-detail__body" data-profession-description>
+            <p>
+              Спочатку люди вживали зерна диких злаків у сирому виді, потім людина навчилася розтирати зерна і змішувати їх з водою – цей момент вважається першим відкриттям хліба.
+            </p>
+            <p>
+              Друге відкриття хліба зв’язане з винаходом ручних млинів. З густої зернової каші люди ліпили коржі і пекли їх на розпечених каменях. Остаточне, третє відкриття хліба зв’язане з використанням вогню. Хліб винайшли єгиптяни. Вони перші навчилися розпушувати тісто способом шумування (використовуючи силу мікроорганізмів).
+            </p>
+            <p>
+              Відбулося це 5-6 тисяч років тому. Таким чином, цей час можна вважати часом створення технології хлібобулочного виробництва. А першими пекарями можна вважати всіх древніх єгипетських жінок – “охоронниць вогню”.
+            </p>
+            <p>
+              Слово “пекар” з’явилося в 1300-1200 роках до н.е. Про це свідчать окремі вказівки в письмових джерелах. А як ремесло хлібопечення стає визнаним і шанованим через 8-10 сторіч. Дуже часто пекарів називали “басманниками”, від слова “басман” – хліб для царя. Професія пекарів раніше вважалася дуже почесною.
+            </p>
+            <p>
+              Різноманітні хлібобулочні вироби готує пекар. Сучасне хлібопекарське виробництво оснащене комплексно-механізованими лініями, які обслуговує (здійснює пуск і зупинку, регулює рух пічного конвеєра) також пекар. Він стежить за машинним розподілом тіста, витримкою його перед саджанням у піч, визначає готовність виробу. Таким чином, основним обов’язком пекаря є контроль за формуванням, розшаруванням і випіканням виробів.
+            </p>
+          </div>
+
+          <!-- 3. Блок із трьома відео (усі 3 картки всередині .profession-videos) -->
+          <div class="profession-videos" data-profession-videos>
+            <div class="profession-videos__item">
+              <iframe
+                src="https://www.youtube.com/embed/4UV3oNsqrNM?start=10"
+                title="Пекар — учні навчаються охоче"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="profession-videos__item">
+              <iframe
+                src="https://www.youtube.com/embed/I31sKcxt3NQ"
+                title="Хвала рукам"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="profession-videos__item">
+              <iframe
+                src="https://www.youtube.com/embed/KWsBMrcnBNM?start=1"
+                title="Владислав Любка — професія Пекар"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- 4. Фотогалерея (1 велике панорамне фото + 4 в ряд знизу) -->
+          <div class="profession-gallery" data-lightbox-gallery data-profession-gallery>
+            <button
+              type="button"
+              class="profession-gallery__item profession-gallery__item--wide"
+              data-lightbox-src="/src/assets/images/professions/baker-1.jpg"
+              data-lightbox-caption="Виробниче навчання за професією Пекар"
+            >
+              <img
+                src="/src/assets/images/professions/baker-1.jpg"
+                alt="Виробниче навчання за професією Пекар"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="profession-gallery__item"
+              data-lightbox-src="/src/assets/images/professions/baker-2.jpg"
+              data-lightbox-caption="Майстер-клас з виготовлення хлібобулочних прикрас"
+            >
+              <img
+                src="/src/assets/images/professions/baker-2.jpg"
+                alt="Майстер-клас з виготовлення хлібобулочних прикрас"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="profession-gallery__item"
+              data-lightbox-src="/src/assets/images/professions/baker-3.jpg"
+              data-lightbox-caption="Хлібобулочні вироби"
+            >
+              <img
+                src="/src/assets/images/professions/baker-3.jpg"
+                alt="Хлібобулочні вироби"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="profession-gallery__item"
+              data-lightbox-src="/src/assets/images/professions/baker-4.jpg"
+              data-lightbox-caption="Хліб"
+            >
+              <img
+                src="/src/assets/images/professions/baker-4.jpg"
+                alt="Хліб"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="profession-gallery__item"
+              data-lightbox-src="/src/assets/images/professions/baker-5.jpg"
+              data-lightbox-caption="Коровай"
+            >
+              <img
+                src="/src/assets/images/professions/baker-5.jpg"
+                alt="Коровай"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="profession-gallery__item"
+              data-lightbox-src="/src/assets/images/professions/baker-6.jpg"
+              data-lightbox-caption="Виробниче навчання"
+            >
+              <img
+                src="/src/assets/images/professions/baker-6.jpg"
+                alt="Виробниче навчання"
+                loading="lazy"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальне вікно Lightbox для перегляду фото -->
+    <div class="lightbox" data-lightbox hidden aria-hidden="true" role="dialog">
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__dialog">
+        <button type="button" class="lightbox__close" data-lightbox-close aria-label="Закрити перегляд">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Попереднє фото">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <img class="lightbox__image" data-lightbox-img src="" alt="" />
+
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Наступне фото">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <p class="lightbox__caption" data-lightbox-text></p>
+      </div>
+    </div>
+
+    <load src="/src/partials/layout/footer.html" />
+  </body>
+</html>

@@ -1,0 +1,117 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.qualification-detail {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 44px;
+  }
+
+  &__list {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__slogan {
+    margin-top: 4px;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    align-items: stretch;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.qual-card {
+  border-radius: 8px;
+  padding: 24px 28px;
+  color: #000000;
+
+  @include mobile {
+    padding: 20px;
+  }
+
+  &--gold {
+    background-color: #e0b05c;
+  }
+
+  &--gray {
+    background-color: #d9d9d9;
+  }
+
+  &--grow {
+    flex: 1; // Розтягує картку контактів до нижнього краю правої картки документів
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000000;
+  }
+
+  &__text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+
+    a {
+      color: #000000;
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__list {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+}

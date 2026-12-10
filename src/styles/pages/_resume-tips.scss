@@ -1,0 +1,114 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.resume-tips {
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 32px;
+  }
+
+  &__list {
+    list-style: disc;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  // Золота плашка "Найважливіше"
+  &__important {
+    background-color: #e0b05c;
+    border-radius: 10px;
+    padding: 32px 36px;
+    color: #000000;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 32px;
+
+    @include mobile {
+      padding: 24px 20px;
+    }
+  }
+
+  &__important-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #000000;
+  }
+
+  &__outro {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 36px;
+  }
+
+  // Зразок резюме по центру
+  &__sample {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 44px;
+  }
+
+  &__sample-btn {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    padding: 0;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    cursor: zoom-in;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+// Фіолетовий блок "Джерело: Посібник з резюме"
+  &__source {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 280px;
+    padding: 14px 28px;
+    background-color: #673699;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 500;
+
+    @include mobile {
+      width: 100%;
+      min-width: unset;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: underline;
+      transition: opacity $transition-base;
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+  }
+}

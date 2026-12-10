@@ -1,0 +1,141 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.psychologist-accordion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.advice-item {
+  width: 65%;
+  background-color: #f8db79;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  transition: width $transition-base, margin $transition-base;
+
+  @include tablet {
+    width: 100%;
+  }
+
+  &:first-child {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    color: #000000;
+    cursor: pointer;
+    transition: background-color $transition-base, color $transition-base;
+
+    &:hover {
+      background-color: #f3cf58;
+    }
+  }
+
+  &.is-open {
+    width: 100%;
+    border-radius: 6px;
+    border-bottom: none;
+    margin-bottom: 24px;
+    overflow: hidden;
+
+    &:not(:first-child) {
+      margin-top: 24px;
+    }
+
+    .advice-item__trigger {
+      background-color: #673699;
+      color: #ffffff;
+      padding: 20px 28px;
+
+      &:hover {
+        background-color: #5a2e87;
+      }
+    }
+
+    .advice-item__title {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .advice-item__icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    transition: transform $transition-base;
+  }
+
+  &__panel {
+    background-color: #f8db79;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  &__content {
+    padding: 24px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.48;
+    color: #000000;
+
+    @include mobile {
+      padding: 20px;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: underline;
+      word-break: break-all;
+
+      &:hover {
+        color: #673699;
+      }
+    }
+  }
+
+  &__lead {
+    font-weight: 600;
+  }
+
+  &__list {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__cta {
+    margin-top: 8px;
+  }
+}
