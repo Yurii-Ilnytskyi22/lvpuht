@@ -10,11 +10,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   font-size: 16px;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   font-family: $font-family-base;
@@ -34,9 +36,15 @@ svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
+// Об'єднано в один селектор без дублювання
 a {
   color: inherit;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 ul,
@@ -55,4 +63,28 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+}
+
+// Використано змінну $color-primary замість захардкодженого HEX
+:focus-visible {
+  outline: 3px solid $color-primary;
+  outline-offset: 3px;
+}
+
+.header :focus-visible,
+.footer :focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

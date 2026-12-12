@@ -1,15 +1,18 @@
 <header class="header" data-header>
   <div class="container header__container">
     <a href="/index.html" class="header__logo" aria-label="На головну — Львівське вище професійне училище харчових технологій">
-      <svg width="48" height="48"><use href="/public/icons.svg#icon-lvpuht"></use></svg>
+      <!-- Виправлено шлях на /icons.svg та додано aria-hidden/focusable -->
+      <svg width="48" height="48" aria-hidden="true" focusable="false">
+        <use href="/icons.svg#icon-lvpuht"></use>
+      </svg>
     </a>
 
     <nav class="header__nav" id="main-nav" aria-label="Головна навігація">
       <ul class="header__menu">
-        <!-- 1. Про нас (з підменю) -->
+        <!-- 1. Про нас: веде на administration.html замість порожнього about.html -->
         <li class="header__item header__item--has-dropdown">
           <div class="header__link-wrap">
-            <a href="/src/pages/about/about.html" class="header__link">Про нас</a>
+            <a href="/src/pages/about/administration.html" class="header__link">Про нас</a>
             <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Про нас">
               <span class="header__arrow"></span>
             </button>
@@ -26,10 +29,10 @@
           <a href="/src/pages/admission/admission.html" class="header__link">Абітурієнту</a>
         </li>
 
-        <!-- 3. Навчання (з підменю) -->
+        <!-- 3. Навчання: веде на library.html замість порожнього education.html -->
         <li class="header__item header__item--has-dropdown">
           <div class="header__link-wrap">
-            <a href="/src/pages/education/education.html" class="header__link">Навчання</a>
+            <a href="/src/pages/education/library.html" class="header__link">Навчання</a>
             <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Навчання">
               <span class="header__arrow"></span>
             </button>
@@ -41,10 +44,10 @@
           </ul>
         </li>
 
-        <!-- 4. Кваліфікаційний центр (з підменю) -->
+        <!-- 4. Кваліфікаційний центр: веде на qc-confectioner.html замість порожнього qualification-center.html -->
         <li class="header__item header__item--has-dropdown">
           <div class="header__link-wrap">
-            <a href="/src/pages/qualification-center/qualification-center.html" class="header__link">Кваліфікаційний центр</a>
+            <a href="/src/pages/qualification-center/qc-confectioner.html" class="header__link">Кваліфікаційний центр</a>
             <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Кваліфікаційний центр">
               <span class="header__arrow"></span>
             </button>
@@ -56,10 +59,10 @@
           </ul>
         </li>
 
-        <!-- 5. Центр кар'єри (з підменю на 7 пунктів) -->
+        <!-- 5. Центр кар'єри: веде на resume-tips.html замість порожнього career-center.html -->
         <li class="header__item header__item--has-dropdown">
           <div class="header__link-wrap">
-            <a href="/src/pages/career-center/career-center.html" class="header__link">Центр кар’єри</a>
+            <a href="/src/pages/career-center/resume-tips.html" class="header__link">Центр кар’єри</a>
             <button class="header__dropdown-toggle" type="button" aria-expanded="false" aria-label="Відкрити підменю Центр кар’єри">
               <span class="header__arrow"></span>
             </button>
@@ -100,12 +103,12 @@
       aria-controls="main-nav"
       aria-label="Відкрити меню"
     >
-      <svg class="header__burger-icon header__burger-icon--menu" width="28" height="28" aria-hidden="true">
-    <use href="/icons.svg#icon-burger"></use>
-  </svg>
-  <svg class="header__burger-icon header__burger-icon--close" width="28" height="28" aria-hidden="true">
-    <use href="/icons.svg#icon-close"></use>
-  </svg>
-</button>
+      <svg class="header__burger-icon header__burger-icon--menu" width="28" height="28" aria-hidden="true" focusable="false">
+        <use href="/icons.svg#icon-burger"></use>
+      </svg>
+      <svg class="header__burger-icon header__burger-icon--close" width="28" height="28" aria-hidden="true" focusable="false">
+        <use href="/icons.svg#icon-close"></use>
+      </svg>
+    </button>
   </div>
 </header>

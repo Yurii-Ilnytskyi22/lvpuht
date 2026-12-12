@@ -2,12 +2,22 @@ export function initLightbox(): void {
   const modal = document.querySelector<HTMLElement>('[data-lightbox]');
   const modalImg = modal?.querySelector<HTMLImageElement>('[data-lightbox-img]');
   const modalText = modal?.querySelector<HTMLElement>('[data-lightbox-text]');
+  const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
 
   if (!modal || !modalImg) return;
+
+  // Забезпечуємо коректні ARIA-атрибути діалогу без aria-hidden на контейнері
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  if (!modal.hasAttribute('aria-label')) {
+    modal.setAttribute('aria-label', 'Перегляд зображення');
+  }
+  modal.removeAttribute('aria-hidden');
 
   let items: HTMLElement[] = [];
   let currentIndex = 0;
   let touchStartX = 0;
+  let lastFocusedTrigger: HTMLElement | null = null;
 
   const showSlide = (index: number) => {
     if (!items.length) return;
@@ -17,7 +27,7 @@ export function initLightbox(): void {
     const caption = item.dataset.lightboxCaption || '';
 
     modalImg.src = src;
-    modalImg.alt = caption;
+    modalImg.alt = caption || 'Зображення у повноекранному режимі';
     if (modalText) {
       modalText.textContent = caption ? `${caption} (${currentIndex + 1} / ${items.length})` : '';
     }
@@ -25,9 +35,11 @@ export function initLightbox(): void {
 
   const close = () => {
     modal.hidden = true;
-    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     modalImg.src = '';
+    // Повертаємо фокус на елемент, який відкрив Lightbox
+    lastFocusedTrigger?.focus();
+    lastFocusedTrigger = null;
   };
 
   document.addEventListener('click', (event) => {
@@ -39,10 +51,13 @@ export function initLightbox(): void {
       items = Array.from(gallery.querySelectorAll<HTMLElement>('[data-lightbox-src]'));
       const clickedIndex = items.indexOf(trigger);
 
+      lastFocusedTrigger = trigger;
       modal.hidden = false;
-      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       showSlide(clickedIndex >= 0 ? clickedIndex : 0);
+
+      // Переміщуємо фокус на кнопку закриття при відкритті модального вікна
+      closeBtn?.focus();
       return;
     }
 
@@ -63,20 +78,60 @@ export function initLightbox(): void {
 
   document.addEventListener('keydown', (event) => {
     if (modal.hidden) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowLeft') showSlide(currentIndex - 1);
-    if (event.key === 'ArrowRight') showSlide(currentIndex + 1);
+
+    if (event.key === 'Escape') {
+      close();
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      showSlide(currentIndex - 1);
+      return;
+    }
+
+    if (event.key === 'ArrowRight') {
+      showSlide(currentIndex + 1);
+      return;
+    }
+
+    // Focus Trap: утримуємо Tab/Shift+Tab усередині відкритого Lightbox
+    if (event.key === 'Tab') {
+      const focusable = Array.from(
+        modal.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hidden && el.offsetParent !== null);
+
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   // Свайп на сенсорних екранах
-  modal.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-  }, { passive: true });
+  modal.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
 
-  modal.addEventListener('touchend', (e) => {
-    const deltaX = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 40) {
-      showSlide(deltaX > 0 ? currentIndex - 1 : currentIndex + 1);
-    }
-  }, { passive: true });
+  modal.addEventListener(
+    'touchend',
+    (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        showSlide(deltaX > 0 ? currentIndex - 1 : currentIndex + 1);
+      }
+    },
+    { passive: true }
+  );
 }

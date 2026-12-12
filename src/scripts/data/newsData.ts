@@ -1,5 +1,7 @@
+import { fetchSanity, pageUrl, sanityImg } from '../services/sanityClient';
+
 const BASE = import.meta.env.BASE_URL || '/';
-export const asset = (path: string) => `${BASE}${path.replace(/^\//, '')}`;
+export const asset = pageUrl;
 
 const rulesImagesGlob = import.meta.glob('../../assets/images/admission-rules-*.jpg', {
   eager: true,
@@ -545,9 +547,10 @@ export const STATIC_NEWS: NewsItem[] = [
           'Зв’яжіться з банком, картку якого ви використовували. Повідомте їм про підозрілі операції, щоб вони могли заблокувати рахунок і запобігти подальшому використанню вашої картки в злочинних схемах. Банк може надати вам додаткові рекомендації та допомогти захистити ваші кошти.',
         ],
       },
-      { type: 'heading', 
-        text:'Як себе захистити?', 
-        variant: 'purple', 
+      {
+        type: 'heading',
+        text: 'Як себе захистити?',
+        variant: 'purple',
         href: 'https://icsa.team/',
       },
       {
@@ -957,8 +960,15 @@ export const STATIC_NEWS: NewsItem[] = [
   },
 ];
 
-const SANITY_PROJECT_ID = '';
-const SANITY_DATASET = 'production';
+interface SanityRawNewsItem {
+  id: string;
+  slug: string;
+  title: string;
+  isoDate: string;
+  author: string;
+  cover?: string;
+  paragraphs?: string[];
+}
 
 function formatUaDate(isoString: string): string {
   const date = new Date(isoString);
@@ -972,42 +982,34 @@ function formatUaDate(isoString: string): string {
 export async function getAllNews(): Promise<NewsItem[]> {
   let cmsNews: NewsItem[] = [];
 
-  if (SANITY_PROJECT_ID) {
-    try {
-      const query = encodeURIComponent(`
-        *[_type == "news"] | order(publishedAt desc) {
-          "id": _id,
-          "slug": slug.current,
-          title,
-          "isoDate": publishedAt,
-          "author": coalesce(author, "ADMIN"),
-          "cover": mainImage.asset->url,
-          paragraphs
-        }
-      `);
-
-      const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${SANITY_DATASET}?query=${query}`;
-      const res = await fetch(url);
-      const data = await res.json();
-
-      if (Array.isArray(data.result)) {
-        cmsNews = data.result.map((item: any) => ({
-          id: item.id,
-          slug: item.slug,
-          title: item.title,
-          date: formatUaDate(item.isoDate),
-          isoDate: item.isoDate,
-          author: item.author,
-          cover: item.cover,
-          blocks: (item.paragraphs || []).map((p: string) => ({
-            type: 'paragraph',
-            html: p,
-          })),
-        }));
-      }
-    } catch (err) {
-      console.error('Помилка завантаження новин із Sanity:', err);
+  const groq = `
+    *[_type == "news"] | order(publishedAt desc) {
+      "id": _id,
+      "slug": slug.current,
+      title,
+      "isoDate": publishedAt,
+      "author": coalesce(author, "ADMIN"),
+      "cover": mainImage.asset->url,
+      paragraphs
     }
+  `;
+
+  const result = await fetchSanity<SanityRawNewsItem[]>(groq);
+
+  if (Array.isArray(result)) {
+    cmsNews = result.map((item) => ({
+      id: item.id,
+      slug: item.slug,
+      title: item.title,
+      date: formatUaDate(item.isoDate),
+      isoDate: item.isoDate,
+      author: item.author || 'ADMIN',
+      cover: sanityImg(item.cover, 800, asset('images/news/news-1-cover.jpg')),
+      blocks: (item.paragraphs || []).map((p) => ({
+        type: 'paragraph' as const,
+        html: p,
+      })),
+    }));
   }
 
   return [...cmsNews, ...STATIC_NEWS].sort(

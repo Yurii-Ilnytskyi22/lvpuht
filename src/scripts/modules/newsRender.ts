@@ -1,32 +1,120 @@
 import { asset, getAllNews, NewsBlock, NewsGalleryImage, NewsItem } from '../data/newsData';
+import { pageUrl } from '../services/sanityClient';
+
+/**
+ * Екранування HTML-спецсимволів для безпечного вставлення тексту та атрибутів
+ */
+function esc(value: string | undefined | null): string {
+  if (!value) return '';
+  return String(value).replace(/[&<>"']/g, (char) => {
+    const map: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+    return map[char] || char;
+  });
+}
+
+/**
+ * Перевірка URL на безпечні протоколи (блокує javascript:, data: тощо)
+ */
+function safeUrl(url: string | undefined | null): string {
+  if (!url) return '#';
+  const trimmed = url.trim();
+  if (/^(https?:\/\/|mailto:|tel:|\/|#|\.\.?\/)/i.test(trimmed)) {
+    return esc(trimmed);
+  }
+  return '#';
+}
+
+/**
+ * Санітизація форматованого HTML (залишає лише безпечні теги: strong, b, em, i, br, a)
+ */
+function sanitizeRichHtml(rawHtml: string | undefined | null): string {
+  if (!rawHtml) return '';
+  const template = document.createElement('template');
+  template.innerHTML = rawHtml;
+
+  const allowedTags = new Set(['STRONG', 'B', 'EM', 'I', 'BR', 'A']);
+
+  const cleanNode = (node: Node): void => {
+    const children = Array.from(node.childNodes);
+    for (const child of children) {
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        const el = child as HTMLElement;
+        if (!allowedTags.has(el.tagName)) {
+          // Замінюємо заборонений тег на його безпечний текстовий вміст
+          const textNode = document.createTextNode(el.textContent || '');
+          node.replaceChild(textNode, el);
+          continue;
+        }
+
+        // Очищаємо всі атрибути, крім дозволених
+        const attrs = Array.from(el.attributes);
+        for (const attr of attrs) {
+          const name = attr.name.toLowerCase();
+          if (el.tagName === 'A' && name === 'href') {
+            const val = attr.value.trim();
+            if (!/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(val)) {
+              el.setAttribute('href', '#');
+            }
+          } else if (el.tagName === 'A' && (name === 'target' || name === 'rel' || name === 'class')) {
+            // Дозволені атрибути для стилізації та зовнішніх посилань
+          } else {
+            el.removeAttribute(attr.name);
+          }
+        }
+
+        if (el.tagName === 'A' && el.getAttribute('target') === '_blank') {
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+
+        cleanNode(el);
+      }
+    }
+  };
+
+  cleanNode(template.content);
+  return template.innerHTML;
+}
 
 function createNewsCardHTML(item: NewsItem, revealDelayMs?: number): string {
-  const baseUrl = import.meta.env.BASE_URL || '/';
-  const detailUrl = `${baseUrl}src/pages/news/news-details.html?slug=${encodeURIComponent(item.slug)}`;
+  const detailUrl = pageUrl(`src/pages/news/news-details.html?slug=${encodeURIComponent(item.slug)}`);
   const revealClass = revealDelayMs !== undefined ? ' news-card--reveal' : '';
   const revealStyle =
     revealDelayMs !== undefined ? ` style="animation-delay: ${revealDelayMs}ms"` : '';
 
   return `
     <article class="news-card${revealClass}"${revealStyle}>
-      <a href="${detailUrl}" class="news-card__image-link">
-        <img src="${item.cover}" alt="${item.title}" class="news-card__image" loading="lazy" />
+      <a href="${esc(detailUrl)}" class="news-card__image-link" tabindex="-1" aria-hidden="true">
+        <img
+          src="${safeUrl(item.cover)}"
+          alt=""
+          width="640"
+          height="400"
+          class="news-card__image"
+          loading="lazy"
+          decoding="async"
+        />
       </a>
 
       <div class="news-card__body">
         <h2 class="news-card__title">
-          <a href="${detailUrl}">${item.title}</a>
+          <a href="${esc(detailUrl)}">${esc(item.title)}</a>
         </h2>
 
         <div class="news-card__footer">
           <div class="news-card__meta">
-            <time class="news-card__date">${item.date}</time>
-            <span class="news-card__author">${item.author}</span>
+            <time datetime="${esc(item.isoDate)}" class="news-card__date">${esc(item.date)}</time>
+            <span class="news-card__author">${esc(item.author)}</span>
           </div>
 
-          <a href="${detailUrl}" class="news-btn">
+          <a href="${esc(detailUrl)}" class="news-btn">
             <span>Детальніше</span>
-            <span class="news-btn__arrow">&rsaquo;</span>
+            <span class="news-btn__arrow" aria-hidden="true">&rsaquo;</span>
           </a>
         </div>
       </div>
@@ -37,33 +125,34 @@ function createNewsCardHTML(item: NewsItem, revealDelayMs?: number): string {
 function renderBlock(block: NewsBlock, articleTitle: string): string {
   switch (block.type) {
     case 'paragraph':
-      return `<p class="news-detail__paragraph">${block.html}</p>`;
+      return `<p class="news-detail__paragraph">${sanitizeRichHtml(block.html)}</p>`;
 
     case 'heading': {
       const mod = block.variant === 'purple' ? ' news-detail__subheading--purple' : '';
       if (block.href) {
-        return `<h2 class="news-detail__subheading${mod}"><a href="${block.href}" target="_blank" rel="noopener noreferrer" class="news-detail__subheading-link">${block.text}</a></h2>`;
+        return `<h2 class="news-detail__subheading${mod}"><a href="${safeUrl(block.href)}" target="_blank" rel="noopener noreferrer" class="news-detail__subheading-link">${esc(block.text)}</a></h2>`;
       }
-      return `<h2 class="news-detail__subheading${mod}">${block.text}</h2>`;
+      return `<h2 class="news-detail__subheading${mod}">${esc(block.text)}</h2>`;
     }
 
     case 'callout':
-      return `<div class="news-callout news-callout--${block.tone}">${block.html}</div>`;
+      return `<div class="news-callout news-callout--${esc(block.tone)}">${sanitizeRichHtml(block.html)}</div>`;
 
     case 'list': {
       const tag = block.ordered ? 'ol' : 'ul';
       const cls = block.ordered ? 'news-detail__list news-detail__list--ordered' : 'news-detail__list';
-      const itemsHTML = block.items.map((item) => `<li>${item}</li>`).join('');
+      const itemsHTML = block.items.map((item) => `<li>${sanitizeRichHtml(item)}</li>`).join('');
       return `<${tag} class="${cls}">${itemsHTML}</${tag}>`;
     }
 
     case 'image': {
       const sizeClass = block.size === 'medium' ? ' news-detail__figure--medium' : '';
+      const altText = esc(block.alt || articleTitle);
       if (block.href) {
         return `
           <figure class="news-detail__figure${sizeClass}">
-            <a href="${block.href}" target="_blank" rel="noopener noreferrer" class="news-detail__banner-link">
-              <img src="${block.src}" alt="${block.alt || articleTitle}" loading="lazy" />
+            <a href="${safeUrl(block.href)}" target="_blank" rel="noopener noreferrer" class="news-detail__banner-link">
+              <img src="${safeUrl(block.src)}" alt="${altText}" loading="lazy" decoding="async" />
             </a>
           </figure>
         `;
@@ -73,10 +162,10 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
           <button
             type="button"
             class="news-detail__photo-btn"
-            data-lightbox-src="${block.src}"
-            data-lightbox-caption="${block.alt || articleTitle}"
+            data-lightbox-src="${safeUrl(block.src)}"
+            data-lightbox-caption="${altText}"
           >
-            <img src="${block.src}" alt="${block.alt || articleTitle}" loading="lazy" />
+            <img src="${safeUrl(block.src)}" alt="${altText}" loading="lazy" decoding="async" />
           </button>
         </figure>
       `;
@@ -86,18 +175,19 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
       return `
         <div class="news-detail__image-grid">
           ${block.images
-            .map(
-              (img) => `
+            .map((img) => {
+              const altText = esc(img.alt || articleTitle);
+              return `
                 <button
                   type="button"
                   class="news-detail__photo-btn"
-                  data-lightbox-src="${img.src}"
-                  data-lightbox-caption="${img.alt || articleTitle}"
+                  data-lightbox-src="${safeUrl(img.src)}"
+                  data-lightbox-caption="${altText}"
                 >
-                  <img src="${img.src}" alt="${img.alt || articleTitle}" loading="lazy" />
+                  <img src="${safeUrl(img.src)}" alt="${altText}" loading="lazy" decoding="async" />
                 </button>
-              `
-            )
+              `;
+            })
             .join('')}
         </div>
       `;
@@ -114,9 +204,9 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
             data-news-gallery="${encodedGallery}"
             aria-label="Відкрити галерею (${block.images.length} фото)"
           >
-            <img src="${first.src}" alt="${first.alt || articleTitle}" loading="lazy" />
+            <img src="${safeUrl(first.src)}" alt="${esc(first.alt || articleTitle)}" loading="lazy" decoding="async" />
             <span class="news-gallery-preview__badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                 <polyline points="21 15 16 10 5 21"></polyline>
@@ -132,8 +222,8 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
       return `
         <div class="news-detail__video news-detail__video--single">
           <iframe
-            src="${block.embedUrl}"
-            title="${block.title || articleTitle}"
+            src="${safeUrl(block.embedUrl)}"
+            title="${esc(block.title || articleTitle)}"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -149,8 +239,8 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
               (v) => `
                 <div class="news-detail__video">
                   <iframe
-                    src="${v.embedUrl}"
-                    title="${v.title || articleTitle}"
+                    src="${safeUrl(v.embedUrl)}"
+                    title="${esc(v.title || articleTitle)}"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen
@@ -169,9 +259,9 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
             .map((btn) => {
               const targetAttrs = btn.external ? ' target="_blank" rel="noopener noreferrer"' : '';
               return `
-                <a href="${btn.url}"${targetAttrs} class="news-btn news-btn--lg">
-                  <span>${btn.label}</span>
-                  <span class="news-btn__arrow">&rsaquo;</span>
+                <a href="${safeUrl(btn.url)}"${targetAttrs} class="news-btn news-btn--lg">
+                  <span>${esc(btn.label)}</span>
+                  <span class="news-btn__arrow" aria-hidden="true">&rsaquo;</span>
                 </a>
               `;
             })
@@ -185,50 +275,48 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
 
       return `
         <div class="news-admission">
-          <!-- Ряд 1: Картки спеціальностей на базі 9 та 11 класу (рідні класи track-card) -->
           <div class="applicant__tracks">
             <div class="track-card track-card--9">
               <div class="track-card__badge">
                 <svg aria-hidden="true">
-                  <use href="${asset('icons.svg#icon-grade-9')}"></use>
+                  <use href="${esc(asset('icons.svg#icon-grade-9'))}"></use>
                 </svg>
               </div>
               <div class="track-card__body">
-                <h3 class="track-card__title">${block.grade9.title}</h3>
+                <h3 class="track-card__title">${esc(block.grade9.title)}</h3>
                 <ul class="track-card__list">
-                  ${block.grade9.items.map((item) => `<li>${item}</li>`).join('')}
+                  ${block.grade9.items.map((item) => `<li>${sanitizeRichHtml(item)}</li>`).join('')}
                 </ul>
               </div>
             </div>
 
             <div class="track-card track-card--11">
               <div class="track-card__body">
-                <h3 class="track-card__title">${block.grade11.title}</h3>
+                <h3 class="track-card__title">${esc(block.grade11.title)}</h3>
                 <ul class="track-card__list">
-                  ${block.grade11.items.map((item) => `<li>${item}</li>`).join('')}
+                  ${block.grade11.items.map((item) => `<li>${sanitizeRichHtml(item)}</li>`).join('')}
                 </ul>
               </div>
               <div class="track-card__badge">
                 <svg aria-hidden="true">
-                  <use href="${asset('icons.svg#icon-grade-11')}"></use>
+                  <use href="${esc(asset('icons.svg#icon-grade-11'))}"></use>
                 </svg>
               </div>
             </div>
           </div>
 
-          <!-- Ряд 2: Наші контакти + Блок «Правила прийому на 2026 рік» із прев'ю та галереєю -->
           <div class="applicant__info-row">
             <div class="info-box">
               <h3 class="info-box__title">Наші контакти:</h3>
               <ul class="info-box__list">
-                <li><strong>Number:</strong> <span>${block.contacts.phones.join('; ')}</span></li>
+                <li><strong>Number:</strong> <span>${esc(block.contacts.phones.join('; '))}</span></li>
                 <li>
                   <strong>Social:</strong>
-                  <a href="${block.contacts.socialUrl}" target="_blank" rel="noopener noreferrer">${block.contacts.socialLabel}</a>
+                  <a href="${safeUrl(block.contacts.socialUrl)}" target="_blank" rel="noopener noreferrer">${esc(block.contacts.socialLabel)}</a>
                 </li>
                 <li>
                   <strong>E-Mail:</strong>
-                  <a href="mailto:${block.contacts.email}">${block.contacts.email}</a>
+                  <a href="mailto:${esc(block.contacts.email)}">${esc(block.contacts.email)}</a>
                 </li>
               </ul>
             </div>
@@ -238,48 +326,47 @@ function renderBlock(block: NewsBlock, articleTitle: string): string {
                 type="button"
                 class="rules-trigger"
                 data-news-gallery="${encodedRules}"
-                aria-label="Відкрити ${block.rulesTitle}"
+                aria-label="Відкрити ${esc(block.rulesTitle)}"
               >
-                <span class="rules-trigger__title">${block.rulesTitle}</span>
+                <span class="rules-trigger__title">${esc(block.rulesTitle)}</span>
                 <span class="rules-trigger__preview">
                   <img
-                    src="${firstRule?.src || ''}"
-                    alt="Обкладинка: ${block.rulesTitle}"
+                    src="${safeUrl(firstRule?.src || '')}"
+                    alt="Обкладинка: ${esc(block.rulesTitle)}"
                     loading="lazy"
+                    decoding="async"
                   />
                 </span>
               </button>
             </div>
           </div>
 
-          <!-- Ряд 3: Кнопка «Анкета на вступ >» -->
           <div class="applicant__cta-wrap">
             <a
-              href="${block.applyButton.url}"
+              href="${safeUrl(block.applyButton.url)}"
               target="_blank"
               rel="noopener noreferrer"
               class="application-banner"
             >
               <span class="application-banner__title">
-                <span>${block.applyButton.label}</span>
-                <span>&rsaquo;</span>
+                <span>${esc(block.applyButton.label)}</span>
+                <span aria-hidden="true">&rsaquo;</span>
               </span>
             </a>
           </div>
 
-          <!-- Ряд 4: Дві колонки документів (рідні класи docs-column) -->
           <div class="applicant__docs-grid">
             <div class="docs-column">
-              <h3 class="docs-column__title">${block.docsGeneral.title}</h3>
+              <h3 class="docs-column__title">${esc(block.docsGeneral.title)}</h3>
               <ol class="docs-column__list">
-                ${block.docsGeneral.items.map((doc) => `<li>${doc}</li>`).join('')}
+                ${block.docsGeneral.items.map((doc) => `<li>${esc(doc)}</li>`).join('')}
               </ol>
             </div>
 
             <div class="docs-column">
-              <h3 class="docs-column__title">${block.docsOrphans.title}</h3>
+              <h3 class="docs-column__title">${esc(block.docsOrphans.title)}</h3>
               <ol class="docs-column__list">
-                ${block.docsOrphans.items.map((doc) => `<li>${doc}</li>`).join('')}
+                ${block.docsOrphans.items.map((doc) => `<li>${esc(doc)}</li>`).join('')}
               </ol>
             </div>
           </div>
@@ -304,7 +391,7 @@ function initNewsGalleryModal(): void {
     modal.hidden = true;
     modal.innerHTML = `
       <div class="news-gallery-modal__backdrop" data-gallery-close></div>
-      <div class="news-gallery-modal__dialog" role="dialog" aria-modal="true">
+      <div class="news-gallery-modal__dialog" role="dialog" aria-modal="true" aria-label="Галерея публікації">
         <button type="button" class="news-gallery-modal__close" data-gallery-close aria-label="Закрити">&times;</button>
         <button type="button" class="news-gallery-modal__nav news-gallery-modal__nav--prev" data-gallery-prev aria-label="Попереднє фото">&#8249;</button>
         <div class="news-gallery-modal__stage">
@@ -322,10 +409,12 @@ function initNewsGalleryModal(): void {
 
   let currentImages: NewsGalleryImage[] = [];
   let currentIndex = 0;
+  let lastTrigger: HTMLElement | null = null;
 
   const imgEl = modal.querySelector<HTMLImageElement>('[data-gallery-img]')!;
   const captionEl = modal.querySelector<HTMLElement>('[data-gallery-caption]')!;
   const counterEl = modal.querySelector<HTMLElement>('[data-gallery-counter]')!;
+  const closeBtn = modal.querySelector<HTMLButtonElement>('.news-gallery-modal__close');
 
   const updateSlide = () => {
     const item = currentImages[currentIndex];
@@ -339,6 +428,8 @@ function initNewsGalleryModal(): void {
   const closeModal = () => {
     modal!.hidden = true;
     document.body.style.overflow = '';
+    lastTrigger?.focus();
+    lastTrigger = null;
   };
 
   galleryTriggers.forEach((btn) => {
@@ -347,9 +438,11 @@ function initNewsGalleryModal(): void {
         currentImages = JSON.parse(decodeURIComponent(btn.dataset.newsGallery || '[]'));
         currentIndex = 0;
         if (!currentImages.length) return;
+        lastTrigger = btn;
         updateSlide();
         modal!.hidden = false;
         document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
       } catch (e) {
         console.error('Помилка відкриття галереї новин:', e);
       }
@@ -457,9 +550,22 @@ export async function initNews(): Promise<void> {
   if (detailContainer) {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('slug');
-    const article = newsList.find((n) => n.slug === slug) || newsList[0];
+    const article = slug ? newsList.find((n) => n.slug === slug) : undefined;
 
-    if (!article) return;
+    if (!article) {
+      document.title = 'Новину не знайдено — Львівське ВПУ харчових технологій';
+      detailContainer.innerHTML = `
+        <div class="news-not-found">
+          <h1>Новину не знайдено</h1>
+          <p>Можливо, публікацію було переміщено або посилання містить помилку.</p>
+          <a href="${esc(pageUrl('src/pages/news/news.html'))}" class="news-btn news-btn--lg">
+            <span>Повернутися до всіх новин</span>
+            <span class="news-btn__arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+        </div>
+      `;
+      return;
+    }
 
     document.title = `${article.title} — Львівське ВПУ харчових технологій`;
 
@@ -474,7 +580,7 @@ export async function initNews(): Promise<void> {
     if (authorEl) authorEl.textContent = article.author.toLowerCase();
 
     if (heroEl && article.cover) {
-      heroEl.innerHTML = `<img src="${article.cover}" alt="${article.title}" />`;
+      heroEl.innerHTML = `<img src="${safeUrl(article.cover)}" alt="${esc(article.title)}" fetchpriority="high" decoding="async" />`;
     }
 
     if (bodyEl) {

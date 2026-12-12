@@ -3,13 +3,21 @@ export function initHeaderMenu(): void {
   const nav = document.getElementById('main-nav');
   const dropdownToggles = document.querySelectorAll<HTMLButtonElement>('.header__dropdown-toggle');
 
+  const setMenuState = (isOpen: boolean) => {
+    if (!burger || !nav) return;
+    nav.classList.toggle('is-open', isOpen);
+    burger.classList.toggle('is-open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    // Синхронізовано aria-label для відкритого та закритого стану
+    burger.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  };
+
   // 1. Відкриття/закриття бургер-меню
   if (burger && nav) {
     burger.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('is-open');
-      burger.classList.toggle('is-open', isOpen);
-      burger.setAttribute('aria-expanded', String(isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      const isOpen = !nav.classList.contains('is-open');
+      setMenuState(isOpen);
     });
   }
 
@@ -35,9 +43,23 @@ export function initHeaderMenu(): void {
     const linkPath = new URL(link.href).pathname;
     if (linkPath === currentPath) {
       link.classList.add('is-active');
-      // Якщо це підпункт — підсвічуємо і батьківський пункт у верхньому меню
       const parentItem = link.closest('.header__item--has-dropdown');
       parentItem?.querySelector('.header__link')?.classList.add('is-active');
+    }
+
+    // Закриваємо мобільне меню при кліку по посиланню (важливо для якірних переходів)
+    link.addEventListener('click', () => {
+      if (nav?.classList.contains('is-open')) {
+        setMenuState(false);
+      }
+    });
+  });
+
+  // 4. Закриття мобільного меню по клавіші Escape із поверненням фокуса
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) {
+      setMenuState(false);
+      burger?.focus();
     }
   });
 }

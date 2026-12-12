@@ -32,11 +32,11 @@ body {
     display: flex;
     align-items: center;
 
-    img {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
+    // Виправлено: логотип тепер SVG, а не img
+    svg {
+      width: 48px;
+      height: 48px;
+      display: block;
     }
   }
 
@@ -47,14 +47,18 @@ body {
       position: fixed;
       inset: $header-height 0 0 0;
       height: calc(100vh - #{$header-height});
+      height: calc(100dvh - #{$header-height}); // Коректна висота на мобільних браузерах
       background-color: $color-primary;
       padding: 20px $container-padding 40px;
       overflow-y: auto;
+      visibility: hidden; // Прибирає закрите меню з Tab-порядку клавіатури
       transform: translateX(100%);
-      transition: transform $transition-base;
+      transition: transform $transition-base, visibility 0s linear 0.25s;
 
       &.is-open {
+        visibility: visible;
         transform: translateX(0);
+        transition-delay: 0s;
       }
     }
   }
