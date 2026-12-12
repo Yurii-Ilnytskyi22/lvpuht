@@ -23,7 +23,16 @@ export function initLightbox(): void {
     if (!items.length) return;
     currentIndex = (index + items.length) % items.length;
     const item = items[currentIndex];
-    const src = item.dataset.lightboxSrc || '';
+    const rawSrc = item.dataset.lightboxSrc || '';
+    const imgInside = item.querySelector<HTMLImageElement>('img');
+    const resolvedImgSrc = imgInside?.currentSrc || imgInside?.getAttribute('src') || '';
+
+    // Якщо data-lightbox-src вказує на сирий локальний шлях /src/assets/, беремо хешований src із <img>
+    const src =
+      rawSrc && !rawSrc.includes('/src/assets/')
+        ? rawSrc
+        : resolvedImgSrc || rawSrc;
+
     const caption = item.dataset.lightboxCaption || '';
 
     modalImg.src = src;
