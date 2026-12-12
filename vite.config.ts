@@ -13,8 +13,8 @@ const inputEntries = pageFiles.reduce((entries, filePath) => {
   return entries;
 }, {} as Record<string, string>);
 
-export default defineConfig({
-  base: '/lvpuht/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/lvpuht/' : '/',
   plugins: [injectHTML()],
   resolve: {
     alias: {
@@ -29,4 +29,4 @@ export default defineConfig({
       input: inputEntries,
     },
   },
-});
+}));

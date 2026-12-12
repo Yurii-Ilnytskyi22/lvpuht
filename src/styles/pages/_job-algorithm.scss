@@ -1,0 +1,111 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.job-algorithm {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #000000;
+
+  strong {
+    font-weight: 700;
+  }
+
+  // 1. Верхня картка з картинкою та золотим блоком
+  &__intro {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 24px;
+    align-items: stretch;
+    padding: 20px;
+    background-color: #fbf7eb;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 10px;
+    box-shadow: 35px 40px 100px 0px #e6a73d;
+    margin-bottom: 52px;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      padding: 16px;
+      box-shadow: 16px 20px 60px 0px rgba(230, 167, 61, 0.75);
+      margin-bottom: 36px;
+    }
+  }
+
+  &__media {
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+  }
+
+  &__intro-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 32px;
+    background-color: #f3db8b;
+    border-radius: 8px;
+    text-align: right;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.48;
+
+    @include tablet {
+      text-align: left;
+      padding: 22px 20px;
+    }
+  }
+
+  // 2. Список підходів
+  &__approaches {
+    margin-bottom: 24px;
+  }
+
+  &__lead {
+    margin-bottom: 18px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  // 3. Блок про зарплату
+  &__salary {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+// Сіра плашка з розрахунком прикладу
+.salary-example {
+  max-width: 560px;
+  background-color: #dcdcdc;
+  border-radius: 8px;
+  padding: 24px 36px;
+  margin: 4px 0;
+
+  @include mobile {
+    max-width: 100%;
+    padding: 20px 22px;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

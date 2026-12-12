@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новини — Львівське вище професійне училище харчових технологій</title>
+    <load src="/src/partials/layout/head.html" />
+  </head>
+  <body>
+    <load src="/src/partials/layout/header.html" />
+
+    <main>
+      <section class="page-section news-page">
+        <div class="container">
+          <h1 class="page-title page-title--normal">Новини</h1>
+
+          <!-- Контейнер карток новин (заповнюється автоматично з newsData.ts) -->
+          <div class="news-grid" data-news-list></div>
+          <!-- Кнопка "Дивитись більше / Згорнути" -->
+          <div class="news-page__actions" data-news-more-wrapper hidden>
+            <button type="button" class="news-more-btn" data-news-more-btn>
+              Дивитись більше
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <load src="/src/partials/layout/footer.html" />
+  </body>
+</html>

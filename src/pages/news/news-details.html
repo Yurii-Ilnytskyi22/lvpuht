@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новина — Львівське вище професійне училище харчових технологій</title>
+    <load src="/src/partials/layout/head.html" />
+  </head>
+  <body>
+    <load src="/src/partials/layout/header.html" />
+
+    <main>
+      <section class="page-section news-detail">
+        <div class="container" data-news-detail>
+          <!-- Верхня шапка: заголовок зліва + дата і автор справа -->
+          <header class="news-detail__header">
+            <h1 class="news-detail__title" data-news-title>Завантаження новини...</h1>
+            <div class="news-detail__meta">
+              <time class="news-detail__date" data-news-date></time>
+              <span class="news-detail__author" data-news-author></span>
+            </div>
+          </header>
+
+          <!-- Головне широкоформатне зображення статті -->
+          <figure class="news-detail__hero" data-news-hero></figure>
+
+          <!-- Основний потік блоків статті зверху вниз -->
+          <article class="news-detail__body" data-news-body></article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальне вікно Lightbox для перегляду наказів і фото -->
+    <div class="lightbox" data-lightbox hidden aria-hidden="true" role="dialog">
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__dialog">
+        <button type="button" class="lightbox__close" data-lightbox-close aria-label="Закрити перегляд">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Попереднє фото">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <img class="lightbox__image" data-lightbox-img src="" alt="" />
+
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Наступне фото">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="/icons.svg#icon-chevron-right"></use>
+          </svg>
+        </button>
+
+        <p class="lightbox__caption" data-lightbox-text></p>
+      </div>
+    </div>
+
+    <load src="/src/partials/layout/footer.html" />
+  </body>
+</html>

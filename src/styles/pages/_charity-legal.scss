@@ -1,0 +1,76 @@
+// ==========================================
+// СТОРІНКА ПРАВОВИХ РОЗ'ЯСНЕНЬ (БЛАГОДІЙНІСТЬ)
+// ==========================================
+.legal-guide-page {
+  padding: 40px 0 76px;
+}
+
+.legal-guide {
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0 0 18px;
+    font-size: clamp(24px, 2.7vw, 33px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1a1a;
+  }
+
+  &__intro {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222222;
+  }
+
+  &__posters {
+    max-width: 780px;
+    margin: 0 auto 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__poster {
+    margin: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+  }
+
+  &__poster-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: scale(1.008);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__outro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__paragraph {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222222;
+  }
+}

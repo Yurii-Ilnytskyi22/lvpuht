@@ -1,0 +1,47 @@
+// ==========================================
+// УНІВЕРСАЛЬНА ТЕКСТОВА СТОРІНКА (ФУТЕР)
+// ==========================================
+.simple-text-page {
+  padding: 44px 0 84px;
+  min-height: 55vh;
+}
+
+.simple-text-content {
+  &__title {
+    margin: 0 0 28px;
+    font-size: clamp(24px, 2.7vw, 33px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1a1a;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__paragraph {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #1f1f1f;
+
+    // Трохи більший відступ перед фінальним рядком із посиланням (як на макеті)
+    &:last-child {
+      margin-top: 8px;
+    }
+  }
+
+  &__link {
+    color: #6b469c;
+    text-decoration: none;
+    word-break: break-word;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #4d2f75;
+      text-decoration: underline;
+    }
+  }
+}

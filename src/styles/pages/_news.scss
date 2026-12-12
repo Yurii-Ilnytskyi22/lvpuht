@@ -1,0 +1,831 @@
+
+
+// ==========================================
+// 1. СІТКА НОВИН (Головна сторінка та Архів новин)
+// ==========================================
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.news-page {
+  &__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.news-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  padding: 12px 32px;
+  background-color: #e0b05c;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    background-color: #d19f47;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(224, 176, 92, 0.35);
+  }
+}
+
+// ==========================================
+// 2. КАРТКА НОВИНИ
+// ==========================================
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.09);
+
+    .news-card__image {
+      transform: scale(1.03);
+    }
+
+    .news-card {
+  // ... твої існуючі стилі картки ...
+
+  &--reveal {
+    opacity: 0;
+    animation: newsCardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes newsCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  }
+
+  &__image-link {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #eae5dc;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 20px 22px 22px;
+    gap: 24px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: #1e1e1e;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.25s ease;
+
+      &:hover {
+        color: #673699;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #9e9e9e;
+    white-space: nowrap;
+  }
+
+  &__author {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+// ==========================================
+// 3. ЗОЛОТА КНОПКА «ДЕТАЛЬНІШЕ >»
+// ==========================================
+.news-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background-color: #e0b05c;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    background-color: #d19f47;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  &__arrow {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  &--lg {
+    padding: 10px 24px;
+    font-size: 14px;
+    min-width: 140px;
+  }
+}
+
+// ==========================================
+// 4. ДЕТАЛЬНА СТОРІНКА НОВИНИ (ОДНОКОЛОНКОВА)
+// ==========================================
+.news-detail {
+  padding-top: 32px;
+  padding-bottom: 64px;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 820px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #1a1a1a;
+
+    @media (max-width: 768px) {
+      font-size: 22px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a4a4a;
+    white-space: nowrap;
+    padding-top: 6px;
+  }
+
+  // Головне верхнє зображення
+  &__hero {
+    margin: 0 0 28px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #e6e0d5;
+
+    img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  // Потік контенту статті
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: #1f1f1f;
+  }
+
+  &__paragraph {
+    margin: 0;
+  }
+
+  &__subheading {
+    margin: 10px 0 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: #1a1a1a;
+
+    &--purple {
+      color: #673699;
+    }
+  }
+
+  // Вбудовані фіолетові посилання
+  .news-inline-link,
+  .news-inline-text {
+    color: #673699;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .news-inline-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+  }
+
+
+&__subheading-link {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+
+    &:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+  }
+
+  .news-inline-link,
+  .news-inline-text {
+    color: #673699 !important;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .news-inline-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+  }
+
+
+
+  // Списки
+  &__list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li::marker {
+      color: #333333;
+    }
+
+    &--ordered {
+      padding-left: 22px;
+    }
+  }
+
+  // Кольорові плашки (жовта, бірюзова, сіра)
+  .news-callout {
+    padding: 20px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.58;
+    color: #1a1a1a;
+
+    &--yellow {
+      background-color: #edd587;
+    }
+
+    &--blue {
+      background-color: #6dbbc9;
+    }
+
+    &--gray {
+      background-color: #d9d9d9;
+    }
+  }
+
+  // Кнопки дій (по одній або стовпчиком)
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  // Зображення в статті
+  &__figure {
+    margin: 6px 0;
+    width: 100%;
+
+    &--medium {
+      max-width: 440px;
+    }
+  }
+
+  &__banner-link {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__photo-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: zoom-in;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // Парні фото 2 в ряд (STUD BAKERY)
+  &__image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin: 8px 0;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+
+    .news-detail__photo-btn {
+      aspect-ratio: 4 / 3;
+
+      img {
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  // Одиночне відео та сітка відео 2 в ряд
+  &__video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #000000;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+
+    &--single {
+      max-width: 480px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  }
+
+  &__video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ==========================================
+// 5. ПРЕВ'Ю ГАЛЕРЕЇ (27 та 4 фото) + LIGHTBOX
+// ==========================================
+.news-gallery-preview {
+  max-width: 440px;
+
+  &__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(26, 26, 26, 0.85);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.news-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.88);
+  }
+
+  &__dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 92vw;
+    max-height: 92vh;
+  }
+
+  &__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    img {
+      max-width: 82vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    color: #f2f2f2;
+    font-size: 14px;
+  }
+
+  &__counter {
+    font-weight: 700;
+    color: #e0b05c;
+    white-space: nowrap;
+  }
+
+  &__close {
+    position: fixed;
+    top: 20px;
+    right: 26px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &__nav {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    margin: 0 14px;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background: #e0b05c;
+    }
+  }
+}
+
+// ==========================================
+// 6. СПЕЦІАЛЬНА СІТКА «БУДЬ ОДНИМ З НАС»
+// ==========================================
+.news-admission {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+
+    @media (max-width: 820px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-card {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    background-color: #edd587;
+    border-radius: 8px;
+    overflow: hidden;
+
+    &--reverse {
+      grid-template-columns: 1fr 44%;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+
+      &--reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #673699;
+      color: #e0b05c;
+      padding: 24px 16px;
+
+      svg {
+        width: 84px;
+        height: 84px;
+      }
+    }
+
+    &__content {
+      margin: 12px;
+      padding: 16px 18px;
+      background-color: #f6f2e9;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      &--right {
+        text-align: right;
+
+        @media (max-width: 480px) {
+          text-align: left;
+        }
+      }
+
+      h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a1a;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.42;
+        color: #1f1f1f;
+      }
+    }
+  }
+
+  &__middle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-contacts {
+    background-color: #d9d9d9;
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #1a1a1a;
+
+    h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 8px;
+
+      strong {
+        font-weight: 500;
+      }
+
+      a {
+        color: #673699;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      a[href^='mailto:'] {
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  &__cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 280px;
+    padding: 10px 20px;
+    background-color: #e0b05c;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      background-color: #d19f47;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__docs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 4px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-docs-col {
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    ol {
+      flex: 1;
+      margin: 0;
+      padding: 20px 24px 20px 38px;
+      background-color: #f6f2e9;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #1f1f1f;
+    }
+  }
+}

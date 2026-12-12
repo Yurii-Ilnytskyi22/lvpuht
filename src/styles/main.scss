@@ -15,8 +15,6 @@
 @use 'sections/contacts';
 @use 'sections/article-page';
 @use 'pages/administration';
-@use 'components/article-content';
-@use 'components/documents';
 @use 'pages/applicant';
 @use 'pages/library';
 @use 'pages/material-base';
@@ -26,3 +24,14 @@
 @use 'pages/resume-tips';
 @use 'pages/social-portfolio';
 @use 'pages/job-search';
+@use 'pages/interview-tips';
+@use 'pages/job-algorithm';
+@use 'pages/be-successful';
+@use 'pages/emotions-safely';
+@use 'pages/news';
+@use 'pages/memory';
+@use 'pages/simple-text';
+@use 'pages/tour-3d';
+@use 'pages/charity-legal';
+@use 'components/article-content';
+@use 'components/documents';
