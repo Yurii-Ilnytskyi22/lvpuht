@@ -474,7 +474,7 @@ function initNewsGalleryModal(): void {
 }
 
 export async function initNews(): Promise<void> {
-  const homeNewsContainer = document.querySelector<HTMLElement>('[data-home-news]');
+  const homeNewsContainer = document.querySelector<HTMLElement>('[data-news-grid]');
   const allNewsContainer = document.querySelector<HTMLElement>('[data-news-list]');
   const detailContainer = document.querySelector<HTMLElement>('[data-news-detail]');
 
