@@ -1,5 +1,6 @@
 // lvpuht/src/scripts/modules/cmsPagesRender.ts
 import { fetchSanity, pageUrl, sanityImg } from '../services/sanityClient';
+import { initAccordion } from '../components/accordion';
 
 interface HomeSettingsData {
   heroTitle?: string;
@@ -181,14 +182,13 @@ export async function initSitePageCms(): Promise<void> {
         title,
         label,
         "imageUrl": image.asset->url,
-        images[]{ "url": asset->url, alt }
+        images[]{ "url": asset->url, alt },
         members[]{ fullName, position, phone, "photoUrl": photo.asset->url }
       }
     }`,
     { pageKey }
   );
 
-  // Якщо сторінку ще не створили в Sanity — залишаємо статичний HTML без змін
   if (!page || !Array.isArray(page.contentBlocks) || page.contentBlocks.length === 0) {
     return;
   }
@@ -229,8 +229,6 @@ export async function initSitePageCms(): Promise<void> {
       if (b._type === 'buttonBlock' && b.url && b.label) {
         return `<div class="news-article__buttons"><a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--accent">${escapeHtml(b.label)}</a></div>`;
       }
-      return '';
-
       if (b._type === 'staffListBlock' && Array.isArray((b as any).members)) {
         const cardsHtml = (b as any).members
           .map((m: { fullName?: string; position?: string; phone?: string; photoUrl?: string }) => {
@@ -257,9 +255,81 @@ export async function initSitePageCms(): Promise<void> {
           .join('');
         return `<div class="staff-list">${cardsHtml}</div>`;
       }
+      if (b._type === 'accordionBlock' && Array.isArray((b as any).items)) {
+        const iconSprite = `${import.meta.env.BASE_URL || '/'}icons.svg`;
+        const itemsHtml = (b as any).items
+          .map(
+            (item: {
+              title?: string;
+              lead?: string;
+              text?: string;
+              listItems?: string[];
+              ctaText?: string;
+              ctaUrl?: string;
+            }) => {
+              const leadHtml = item.lead
+                ? `<p class="advice-item__lead">${escapeHtml(item.lead)}</p>`
+                : '';
+
+              const paragraphsHtml = item.text
+                ? item.text
+                    .split('\n')
+                    .map((line) => line.trim())
+                    .filter(Boolean)
+                    .map((line) => `<p>${escapeHtml(line)}</p>`)
+                    .join('')
+                : '';
+
+              const listHtml =
+                Array.isArray(item.listItems) && item.listItems.length > 0
+                  ? `<ul class="advice-item__list">${item.listItems
+                      .map((li) => `<li>${escapeHtml(li)}</li>`)
+                      .join('')}</ul>`
+                  : '';
+
+              const ctaLinkHtml = item.ctaUrl
+                ? ` <a href="${escapeHtml(item.ctaUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.ctaUrl)}</a>`
+                : '';
+
+              const ctaHtml =
+                item.ctaText || item.ctaUrl
+                  ? `<p class="advice-item__cta">${escapeHtml(item.ctaText || '')}${ctaLinkHtml}</p>`
+                  : '';
+
+              return `
+                <article class="advice-item" data-accordion-item>
+                  <button
+                    type="button"
+                    class="advice-item__trigger"
+                    data-accordion-trigger
+                    aria-expanded="false"
+                  >
+                    <span class="advice-item__title">${escapeHtml(item.title || '')}</span>
+                    <svg class="advice-item__icon" width="18" height="18" aria-hidden="true">
+                      <use href="${iconSprite}#icon-chevron-down"></use>
+                    </svg>
+                  </button>
+                  <div class="advice-item__panel" data-accordion-panel hidden>
+                    <div class="advice-item__content">
+                      ${leadHtml}
+                      ${paragraphsHtml}
+                      ${listHtml}
+                      ${ctaHtml}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }
+          )
+          .join('');
+
+        return `<div class="psychologist-accordion" data-psychologist-accordion>${itemsHtml}</div>`;
+      }
+      return '';
     })
     .join('');
 
   const subtitleHtml = page.subtitle ? `<p class="news-article__p"><strong>${escapeHtml(page.subtitle)}</strong></p>` : '';
   container.innerHTML = `${subtitleHtml}${blocksHtml}`;
+  initAccordion();
 }

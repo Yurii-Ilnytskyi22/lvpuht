@@ -7,14 +7,14 @@ import '@fontsource/montserrat/latin-400.css';
 import '@fontsource/montserrat/latin-500.css';
 import '@fontsource/montserrat/latin-600.css';
 import '@fontsource/montserrat/latin-700.css';
-import { initHomeCms, initSitePageCms } from './modules/cmsPagesRender';
-
 
 import '@styles/main.scss';
 import { initHeaderMenu } from './components/headerMenu';
 import { initLightbox } from './components/lightbox';
 import { initLibrarySliders } from './components/librarySliders';
 import { initAccordion } from './components/accordion';
+import { initHomeCms, initSitePageCms } from './modules/cmsPagesRender';
+initAccordion();
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderMenu();
