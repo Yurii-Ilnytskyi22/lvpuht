@@ -193,10 +193,7 @@ export async function initSitePageCms(): Promise<void> {
     return;
   }
 
-  const pageH1 = document.querySelector<HTMLElement>('main h1');
-  if (pageH1 && page.title) {
-    pageH1.textContent = page.title;
-  }
+
 
   const blocksHtml = page.contentBlocks
     .map((b) => {
@@ -329,7 +326,21 @@ export async function initSitePageCms(): Promise<void> {
     })
     .join('');
 
-  const subtitleHtml = page.subtitle ? `<p class="news-article__p"><strong>${escapeHtml(page.subtitle)}</strong></p>` : '';
-  container.innerHTML = `${subtitleHtml}${blocksHtml}`;
-  initAccordion();
+const existingH1 = container.querySelector<HTMLElement>('h1');
+const outsideH1 = !existingH1 ? document.querySelector<HTMLElement>('main h1') : null;
+
+let headerHtml = '';
+if (existingH1) {
+  if (page.title) existingH1.textContent = page.title;
+  headerHtml = existingH1.outerHTML;
+} else if (outsideH1 && page.title) {
+  outsideH1.textContent = page.title;
+}
+
+const subtitleHtml = page.subtitle
+  ? `<p class="news-article__p"><strong>${escapeHtml(page.subtitle)}</strong></p>`
+  : '';
+
+container.innerHTML = `${headerHtml}${subtitleHtml}${blocksHtml}`;
+initAccordion();
 }
