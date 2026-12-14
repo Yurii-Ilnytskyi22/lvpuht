@@ -3,16 +3,16 @@ import { fetchSanity, pageUrl, sanityImg } from '../services/sanityClient';
 const BASE = import.meta.env.BASE_URL || '/';
 export const asset = pageUrl;
 
-const rulesImagesGlob = import.meta.glob('../../assets/images/admission-rules-*.jpg', {
+const rulesImagesGlob = import.meta.glob('/lvpuht/images/admission/admission-rules-*.jpg', {
   eager: true,
   import: 'default',
 }) as Record<string, string>;
 
 export const ADMISSION_RULES_IMAGES: NewsGalleryImage[] = Array.from({ length: 10 }, (_, idx) => {
   const page = idx + 1;
-  const key = `../../assets/images/admission-rules-${page}.jpg`;
+  const key = `/lvpuht/images/admission/admission-rules-${page}.jpg`;
   return {
-    src: rulesImagesGlob[key] || asset(`images/admission-rules-${page}.jpg`),
+    src: rulesImagesGlob[key] || asset(`images/admission/admission-rules-${page}.jpg`),
     alt: `Правила прийому на 2026 рік — стор. ${page}`,
   };
 });
