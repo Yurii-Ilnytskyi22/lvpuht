@@ -27,11 +27,22 @@ export function initLightbox(): void {
     const imgInside = item.querySelector<HTMLImageElement>('img');
     const resolvedImgSrc = imgInside?.currentSrc || imgInside?.getAttribute('src') || '';
 
-    // Якщо data-lightbox-src вказує на сирий локальний шлях /src/assets/, беремо хешований src із <img>
-    const src =
-      rawSrc && !rawSrc.includes('/src/assets/')
-        ? rawSrc
-        : resolvedImgSrc || rawSrc;
+    const baseUrl = import.meta.env.BASE_URL || '/';
+
+    let src = '';
+    if (rawSrc && !rawSrc.includes('/src/assets/')) {
+      if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://') || rawSrc.startsWith('data:')) {
+        src = rawSrc;
+      } else {
+        // Прибираємо випадковий початковий слеш та 'public/', а також дублювання BASE_URL
+        const cleanPath = rawSrc
+          .replace(/^\/?(public\/)?/, '')
+          .replace(new RegExp(`^${baseUrl.replace(/^\/|\/$/g, '')}/`), '');
+        src = `${baseUrl}${cleanPath}`;
+      }
+    } else {
+      src = resolvedImgSrc || rawSrc;
+    }
 
     const caption = item.dataset.lightboxCaption || '';
 
