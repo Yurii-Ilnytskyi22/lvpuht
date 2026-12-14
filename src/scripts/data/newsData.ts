@@ -960,6 +960,17 @@ export const STATIC_NEWS: NewsItem[] = [
   },
 ];
 
+interface SanityRawBlock {
+  _type: string;
+  text?: string;
+  alt?: string;
+  url?: string;
+  title?: string;
+  label?: string;
+  imageUrl?: string;
+  images?: { url: string; alt?: string }[];
+}
+
 interface SanityRawNewsItem {
   id: string;
   slug: string;
@@ -967,7 +978,7 @@ interface SanityRawNewsItem {
   isoDate: string;
   author: string;
   cover?: string;
-  paragraphs?: string[];
+  contentBlocks?: SanityRawBlock[];
 }
 
 function formatUaDate(isoString: string): string {
@@ -977,6 +988,11 @@ function formatUaDate(isoString: string): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const year = date.getFullYear();
   return `${day}.${month}.${year}`;
+}
+
+function toYoutubeEmbed(url: string): string {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+  return match ? `https://www.youtube.com/embed/${match[1]}` : url;
 }
 
 export async function getAllNews(): Promise<NewsItem[]> {
@@ -990,29 +1006,67 @@ export async function getAllNews(): Promise<NewsItem[]> {
       "isoDate": publishedAt,
       "author": coalesce(author, "ADMIN"),
       "cover": mainImage.asset->url,
-      paragraphs
+      contentBlocks[]{
+        _type,
+        text,
+        alt,
+        url,
+        title,
+        label,
+        "imageUrl": image.asset->url,
+        images[]{
+          "url": asset->url,
+          alt
+        }
+      }
     }
   `;
 
   const result = await fetchSanity<SanityRawNewsItem[]>(groq);
 
   if (Array.isArray(result)) {
-    cmsNews = result.map((item) => ({
-      id: item.id,
-      slug: item.slug,
-      title: item.title,
-      date: formatUaDate(item.isoDate),
-      isoDate: item.isoDate,
-      author: item.author || 'ADMIN',
-      cover: sanityImg(item.cover, 800, asset('images/news/news-1-cover.jpg')),
-      blocks: (item.paragraphs || []).map((p) => ({
-        type: 'paragraph' as const,
-        html: p,
-      })),
-    }));
+    cmsNews = result.map((item) => {
+      const blocks: NewsBlock[] = (item.contentBlocks || []).flatMap((b): NewsBlock[] => {
+        if (b._type === 'paragraphBlock' && b.text) {
+          return [{ type: 'paragraph', html: b.text.replace(/\n/g, '<br>') }];
+        }
+        if (b._type === 'headingBlock' && b.text) {
+          return [{ type: 'heading', text: b.text }];
+        }
+        if (b._type === 'imageBlock' && b.imageUrl) {
+          return [{ type: 'image', src: sanityImg(b.imageUrl, 1200), alt: b.alt }];
+        }
+        if (b._type === 'galleryBlock' && b.images?.length) {
+          return [{
+            type: 'gallery',
+            images: b.images.map((img) => ({ src: sanityImg(img.url, 1400), alt: img.alt })),
+          }];
+        }
+        if (b._type === 'videoBlock' && b.url) {
+          return [{ type: 'video', embedUrl: toYoutubeEmbed(b.url), title: b.title }];
+        }
+        if (b._type === 'buttonBlock' && b.url && b.label) {
+          return [{ type: 'buttons', items: [{ label: b.label, url: b.url, external: true }] }];
+        }
+        return [];
+      });
+
+      return {
+        id: item.id,
+        slug: item.slug,
+        title: item.title,
+        date: formatUaDate(item.isoDate),
+        isoDate: item.isoDate,
+        author: item.author || 'ADMIN',
+        cover: sanityImg(item.cover, 800, asset('images/news/news-1-cover.jpg')),
+        blocks,
+      };
+    });
   }
 
   return [...cmsNews, ...STATIC_NEWS].sort(
     (a, b) => new Date(b.isoDate).getTime() - new Date(a.isoDate).getTime()
   );
 }
+
+

@@ -1,6 +1,6 @@
 // Конфігурація підключення до Sanity CMS (можна задати через .env або напряму тут)
 export const SANITY_CONFIG = {
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || '',
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || 'z5iorv12',
   dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
   apiVersion: '2024-01-01',
   useCdn: true,
