@@ -1,3 +1,5 @@
+
+
 export interface TourPanorama {
   id: string;
   title: string;
@@ -87,32 +89,19 @@ export const STATIC_TOUR_PANORAMAS: TourPanorama[] = [
   },
 ];
 
+import { fetchSanity } from '../services/sanityClient';
 // Заготовка для інтеграції із Sanity CMS
-const SANITY_PROJECT_ID = '';
-const SANITY_DATASET = 'production';
-
 export async function getAllTourPanoramas(): Promise<TourPanorama[]> {
-  if (!SANITY_PROJECT_ID) {
-    return STATIC_TOUR_PANORAMAS;
-  }
-
-  try {
-    const query = encodeURIComponent(`
-      *[_type == "tourPanorama"] | order(order asc, _createdAt asc) {
-        "id": _id,
-        title,
-        embedUrl
-      }
-    `);
-    const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${SANITY_DATASET}?query=${query}`;
-    const res = await fetch(url);
-    const data = await res.json();
-
-    if (Array.isArray(data.result) && data.result.length > 0) {
-      return data.result;
+  const result = await fetchSanity<TourPanorama[]>(`
+    *[_type == "tourPanorama"] | order(order asc, _createdAt asc) {
+      "id": _id,
+      title,
+      embedUrl
     }
-  } catch (err) {
-    console.error('Помилка завантаження 3D-туру з Sanity:', err);
+  `);
+
+  if (Array.isArray(result) && result.length > 0) {
+    return result;
   }
 
   return STATIC_TOUR_PANORAMAS;

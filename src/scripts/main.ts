@@ -7,6 +7,8 @@ import '@fontsource/montserrat/latin-400.css';
 import '@fontsource/montserrat/latin-500.css';
 import '@fontsource/montserrat/latin-600.css';
 import '@fontsource/montserrat/latin-700.css';
+import { initHomeCms, initSitePageCms } from './modules/cmsPagesRender';
+
 
 import '@styles/main.scss';
 import { initHeaderMenu } from './components/headerMenu';
@@ -19,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initLibrarySliders();
   initAccordion();
+  initHomeCms();
+  initSitePageCms();
 
   // Динамічний імпорт модулів лише на тих сторінках, де вони потрібні
   if (document.querySelector('[data-news-grid], [data-news-list], [data-news-detail]')) {

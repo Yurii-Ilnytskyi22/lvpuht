@@ -174,33 +174,24 @@ export const STATIC_MEMORIAL_HEROES: MemorialHero[] = [
   },
 ];
 
+
+import { fetchSanity, sanityImg } from '../services/sanityClient';
 // Заготовка для інтеграції із Sanity CMS
-const SANITY_PROJECT_ID = '';
-const SANITY_DATASET = 'production';
-
 export async function getAllMemorialHeroes(): Promise<MemorialHero[]> {
-  if (!SANITY_PROJECT_ID) {
-    return STATIC_MEMORIAL_HEROES;
-  }
-
-  try {
-    const query = encodeURIComponent(`
-      *[_type == "memorialHero"] | order(order asc, _createdAt asc) {
-        "id": _id,
-        fullName,
-        "image": image.asset->url,
-        bio
-      }
-    `);
-    const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${SANITY_DATASET}?query=${query}`;
-    const res = await fetch(url);
-    const data = await res.json();
-
-    if (Array.isArray(data.result) && data.result.length > 0) {
-      return data.result;
+  const result = await fetchSanity<MemorialHero[]>(`
+    *[_type == "memorialHero"] | order(order asc, _createdAt asc) {
+      "id": _id,
+      fullName,
+      "image": image.asset->url,
+      bio
     }
-  } catch (err) {
-    console.error('Помилка завантаження Сторінки пам’яті з Sanity:', err);
+  `);
+
+  if (Array.isArray(result) && result.length > 0) {
+    return result.map((hero) => ({
+      ...hero,
+      image: sanityImg(hero.image, 600),
+    }));
   }
 
   return STATIC_MEMORIAL_HEROES;
